@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useAsync } from "@/lib/useAsync";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { useFeedback } from "@/components/Feedback";
 import { Alert, Button, Empty, Field, IconButton, Input, Loading, Modal, PageHeader, Table, Td, Textarea, type Icon } from "@/components/ui";
 
 export interface FieldDef<F> {
@@ -31,6 +32,7 @@ interface Props<T extends { id: number }, F extends Record<string, string | null
 
 export function SimpleCrudPage<T extends { id: number }, F extends Record<string, string | null>>(p: Props<T, F>) {
   const { t } = useLocale();
+  const { toast, confirm } = useFeedback();
   const { data, error, loading, reload, setError } = useAsync(p.list);
   const [editing, setEditing] = useState<T | null | "new">(null);
   const [form, setForm] = useState<F>(p.empty);
@@ -48,6 +50,7 @@ export function SimpleCrudPage<T extends { id: number }, F extends Record<string
       if (editing === "new") await p.create(form);
       else if (editing) await p.update(editing.id, form);
       setEditing(null);
+      toast(t("toast_saved"));
       reload();
     } catch (err) {
       setError((err as Error).message);
@@ -58,9 +61,10 @@ export function SimpleCrudPage<T extends { id: number }, F extends Record<string
   };
 
   const del = async (row: T) => {
-    if (!confirm(t("confirmDelete", { item: p.singular }))) return;
+    if (!(await confirm({ title: t("confirm_title"), message: t("confirmDelete", { item: p.singular.toLowerCase() }) }))) return;
     try {
       await p.remove(row.id);
+      toast(t("toast_deleted"));
       reload();
     } catch (err) {
       setError((err as Error).message);

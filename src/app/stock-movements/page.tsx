@@ -7,6 +7,7 @@ import { dateTime, num } from "@/lib/format";
 import type { CreateStockMovementRequest, MovementType } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { useFeedback } from "@/components/Feedback";
 import {
   Alert,
   Button,
@@ -41,6 +42,7 @@ const qtyStyle: Record<MovementType, string> = {
 
 export default function StockMovementsPage() {
   const { t, locale } = useLocale();
+  const { toast } = useFeedback();
   const [page, setPage] = useState(1);
   const movements = useAsync(() => api.stockMovements.list({ page, pageSize: 20 }), [page]);
   const lookups = useAsync(async () => {
@@ -67,6 +69,7 @@ export default function StockMovementsPage() {
     try {
       await api.stockMovements.create(form);
       setOpen(false);
+      toast(t("toast_recorded"));
       movements.reload();
       lookups.reload();
     } catch (err) {
@@ -102,10 +105,10 @@ export default function StockMovementsPage() {
           <Table headers={[t("col_date"), t("col_product"), t("col_warehouse"), t("col_type"), t("col_qty"), t("col_reference"), t("col_notes")]}>
             {data.items.map((m) => (
               <tr key={m.id}>
-                <Td className="text-xs whitespace-nowrap text-slate-500">{dateTime(m.movementDate, locale)}</Td>
+                <Td className="text-xs whitespace-nowrap text-fg-muted">{dateTime(m.movementDate, locale)}</Td>
                 <Td>
-                  <div className="font-medium text-slate-900">{m.productName}</div>
-                  <div className="font-mono text-xs text-slate-400">{m.productSku}</div>
+                  <div className="font-medium text-fg">{m.productName}</div>
+                  <div className="font-mono text-xs text-fg-subtle">{m.productSku}</div>
                 </Td>
                 <Td>{m.warehouseName}</Td>
                 <Td>
@@ -118,7 +121,7 @@ export default function StockMovementsPage() {
                   </span>
                 </Td>
                 <Td className="font-mono text-xs">{m.reference ?? "—"}</Td>
-                <Td className="max-w-xs truncate text-slate-500">{m.notes ?? "—"}</Td>
+                <Td className="max-w-xs truncate text-fg-muted">{m.notes ?? "—"}</Td>
               </tr>
             ))}
           </Table>
@@ -162,8 +165,8 @@ export default function StockMovementsPage() {
                   className={cn(
                     "rounded-lg px-3 py-2 text-sm font-medium ring-1 ring-inset transition-colors",
                     form.type === type
-                      ? "bg-indigo-50 text-indigo-700 ring-indigo-500"
-                      : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50",
+                      ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 ring-indigo-500"
+                      : "bg-surface text-fg-soft ring-line hover:bg-surface-muted",
                   )}
                 >
                   {type === "Adjustment" ? t("type_AdjustmentOpt") : t(`type_${type}`)}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Cairo, Geist, Geist_Mono } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import { FeedbackProvider } from "@/components/Feedback";
+import { bootScript } from "@/lib/boot";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -16,9 +18,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} h-full antialiased`} suppressHydrationWarning>
-      <body className="min-h-full bg-slate-50 text-slate-900">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body className="min-h-full bg-app text-fg">
         <LocaleProvider>
-          <AppShell>{children}</AppShell>
+          <FeedbackProvider>
+            <AppShell>{children}</AppShell>
+          </FeedbackProvider>
         </LocaleProvider>
       </body>
     </html>

@@ -7,6 +7,8 @@ import { money, num } from "@/lib/format";
 import type { Product, SaveProductRequest } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { useFeedback } from "@/components/Feedback";
+import { ProductDrawer } from "@/components/ProductDrawer";
 import {
   Alert,
   Badge,
@@ -41,6 +43,7 @@ const emptyForm: SaveProductRequest = {
 
 export default function ProductsPage() {
   const { t, locale } = useLocale();
+  const { toast, confirm } = useFeedback();
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState<number | undefined>();
   const [lowStockOnly, setLowStockOnly] = useState(false);
@@ -56,6 +59,7 @@ export default function ProductsPage() {
   });
 
   const [editing, setEditing] = useState<Product | "new" | null>(null);
+  const [viewing, setViewing] = useState<Product | null>(null);
   const [form, setForm] = useState<SaveProductRequest>(emptyForm);
   const [saving, setSaving] = useState(false);
 
@@ -85,6 +89,7 @@ export default function ProductsPage() {
       if (editing === "new") await api.products.create(form);
       else if (editing) await api.products.update(editing.id, form);
       setEditing(null);
+      toast(t("toast_saved"));
       products.reload();
     } catch (err) {
       products.setError((err as Error).message);
@@ -95,9 +100,10 @@ export default function ProductsPage() {
   };
 
   const del = async (p: Product) => {
-    if (!confirm(t("confirmDeleteProduct", { name: p.name }))) return;
+    if (!(await confirm({ title: t("confirm_title"), message: t("confirmDeleteProduct", { name: p.name }) }))) return;
     try {
       await api.products.remove(p.id);
+      toast(t("toast_deleted"));
       products.reload();
     } catch (err) {
       products.setError((err as Error).message);
@@ -166,23 +172,29 @@ export default function ProductsPage() {
         <>
           <Table headers={[t("col_product"), t("col_category"), t("col_supplier"), t("col_stock"), t("col_unitPrice"), t("col_status"), ""]}>
             {data.items.map((p) => (
-              <tr key={p.id}>
+              <tr key={p.id} onClick={() => setViewing(p)} className="cursor-pointer">
                 <Td>
                   <div className="flex items-center gap-3">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-fg-muted">
                       <Package className="size-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="font-medium text-slate-900">{p.name}</div>
-                      <div className="font-mono text-xs text-slate-400">{p.sku}</div>
+                      <button
+                        type="button"
+                        title={t("prod_view")}
+                        className="text-start font-medium text-fg hover:text-indigo-600 focus-visible:underline focus-visible:outline-none"
+                      >
+                        {p.name}
+                      </button>
+                      <div className="font-mono text-xs text-fg-subtle">{p.sku}</div>
                     </div>
                   </div>
                 </Td>
                 <Td>{p.categoryName}</Td>
-                <Td className="text-slate-500">{p.supplierName ?? "—"}</Td>
+                <Td className="text-fg-muted">{p.supplierName ?? "—"}</Td>
                 <Td>
                   <div className="flex items-center gap-2">
-                    <span className={cn("tabular-nums", p.isLowStock ? "font-semibold text-red-600" : "font-medium text-slate-900")}>
+                    <span className={cn("tabular-nums", p.isLowStock ? "font-semibold text-red-600" : "font-medium text-fg")}>
                       {num(p.quantityInStock, locale)}
                     </span>
                     {p.isLowStock && <Badge color="red">{t("prod_low")}</Badge>}
@@ -193,7 +205,7 @@ export default function ProductsPage() {
                   <Badge color={p.isActive ? "green" : "zinc"}>{p.isActive ? t("prod_active") : t("prod_inactive")}</Badge>
                 </Td>
                 <Td className="w-px whitespace-nowrap">
-                  <div className="flex justify-end gap-1">
+                  <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                     <IconButton icon={Pencil} label={t("edit")} onClick={() => open(p)} />
                     <IconButton icon={Trash2} label={t("delete")} tone="danger" onClick={() => del(p)} />
                   </div>
@@ -203,6 +215,17 @@ export default function ProductsPage() {
           </Table>
           <Pagination page={data.page} totalPages={data.totalPages} summary={`${num(data.totalCount, locale)} ${t("prod_count")}`} onChange={setPage} />
         </>
+      )}
+
+      {viewing && (
+        <ProductDrawer
+          product={viewing}
+          onClose={() => setViewing(null)}
+          onEdit={() => {
+            open(viewing);
+            setViewing(null);
+          }}
+        />
       )}
 
       <Modal

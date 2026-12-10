@@ -30,11 +30,11 @@ export default function WarehousesPage() {
       empty={{ name: "", location: null }}
       renderRow={(w) => (
         <>
-          <Td className="font-medium text-slate-900">{w.name}</Td>
-          <Td className="text-slate-500">
+          <Td className="font-medium text-fg">{w.name}</Td>
+          <Td className="text-fg-muted">
             {w.location ? (
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="size-3.5 text-slate-400" />
+                <MapPin className="size-3.5 text-fg-subtle" />
                 {w.location}
               </span>
             ) : (

@@ -1,8 +1,44 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --fg: #0f172a;
+  --fg-soft: #334155;
+  --fg-muted: #64748b;
+  --fg-subtle: #94a3b8;
+}
+
+.dark {
+  --app-bg: #020617;
+  --surface: #0f172a;
+  --surface-muted: #1e293b;
+  --line: #1e293b;
+  --line-soft: #1e293b;
+  --fg: #f1f5f9;
+  --fg-soft: #cbd5e1;
+  --fg-muted: #94a3b8;
+  --fg-subtle: #64748b;
+  color-scheme: dark;
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-app: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
 }
 
 body {
@@ -33,10 +69,51 @@ html[dir="rtl"] body {
   }
 }
 
+@keyframes slide-in-end {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes slide-in-start {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .animate-pop-in {
   animation: pop-in 0.18s ease-out;
 }
 
 .animate-fade-in {
   animation: fade-in 0.15s ease-out;
+}
+
+.animate-slide-in {
+  animation: slide-in-end 0.22s ease-out;
+}
+
+html[dir="rtl"] .animate-slide-in {
+  animation-name: slide-in-start;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.2s ease-out;
 }

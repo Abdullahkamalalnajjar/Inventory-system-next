@@ -20,7 +20,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { t } = useLocale();
   return (
-    <div className="flex h-full flex-col bg-slate-900 text-slate-300">
+    <div className="flex h-full flex-col bg-slate-900 text-slate-300 dark:border-e dark:border-white/5 dark:bg-slate-950">
       <div className="flex h-16 items-center gap-3 px-5">
         <div className="flex size-9 items-center justify-center rounded-lg bg-indigo-500 text-white shadow-lg shadow-indigo-500/30">
           <Boxes className="size-5" />

@@ -108,6 +108,21 @@ const en = {
   cat_sub: "Group products into categories",
   sup_sub: "Companies you buy products from",
   wh_sub: "Locations where stock is kept",
+
+  theme_toggle: "Toggle theme",
+  toast_saved: "Saved successfully",
+  toast_deleted: "Deleted successfully",
+  toast_recorded: "Movement recorded",
+  confirm_title: "Confirm delete",
+  chart_movements: "Units moved per day, last 14 days",
+  chart_adjNote: "Adjustments not included",
+  chart_byCategory: "Stock value by category, at cost",
+  chart_other: "Other",
+  chart_noData: "No data for this period.",
+  prod_details: "Product details",
+  prod_history: "Movement history",
+  prod_margin: "Margin",
+  prod_view: "View details",
 };
 
 export type Dictionary = typeof en;
@@ -220,6 +235,21 @@ const ar: Dictionary = {
   cat_sub: "تنظيم المنتجات في تصنيفات",
   sup_sub: "الشركات التي تشتري منها المنتجات",
   wh_sub: "الأماكن التي يُحفظ فيها المخزون",
+
+  theme_toggle: "تبديل المظهر",
+  toast_saved: "تم الحفظ بنجاح",
+  toast_deleted: "تم الحذف بنجاح",
+  toast_recorded: "تم تسجيل الحركة",
+  confirm_title: "تأكيد الحذف",
+  chart_movements: "الوحدات المتحركة يوميًا، آخر 14 يومًا",
+  chart_adjNote: "لا تشمل التسويات",
+  chart_byCategory: "قيمة المخزون حسب التصنيف، بسعر التكلفة",
+  chart_other: "أخرى",
+  chart_noData: "لا توجد بيانات لهذه الفترة.",
+  prod_details: "تفاصيل المنتج",
+  prod_history: "سجل الحركات",
+  prod_margin: "هامش الربح",
+  prod_view: "عرض التفاصيل",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, ar };

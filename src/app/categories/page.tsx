@@ -30,8 +30,8 @@ export default function CategoriesPage() {
       empty={{ name: "", description: null }}
       renderRow={(c) => (
         <>
-          <Td className="font-medium text-slate-900">{c.name}</Td>
-          <Td className="text-slate-500">{c.description ?? "—"}</Td>
+          <Td className="font-medium text-fg">{c.name}</Td>
+          <Td className="text-fg-muted">{c.description ?? "—"}</Td>
           <Td>
             <Badge color="indigo">{c.productCount}</Badge>
           </Td>

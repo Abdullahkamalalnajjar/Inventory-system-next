@@ -33,7 +33,7 @@ export default function SuppliersPage() {
       empty={{ name: "", contactName: null, email: null, phone: null, address: null }}
       renderRow={(s) => (
         <>
-          <Td className="font-medium text-slate-900">{s.name}</Td>
+          <Td className="font-medium text-fg">{s.name}</Td>
           <Td>{s.contactName ?? "—"}</Td>
           <Td>
             {s.email ? (
@@ -47,7 +47,7 @@ export default function SuppliersPage() {
           <Td className="whitespace-nowrap" >
             <span dir="ltr">{s.phone ?? "—"}</span>
           </Td>
-          <Td className="text-slate-500">{s.address ?? "—"}</Td>
+          <Td className="text-fg-muted">{s.address ?? "—"}</Td>
         </>
       )}
     />
