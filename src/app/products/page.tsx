@@ -182,7 +182,7 @@ export default function ProductsPage() {
                       <button
                         type="button"
                         title={t("prod_view")}
-                        className="text-start font-medium text-fg hover:text-indigo-600 focus-visible:underline focus-visible:outline-none"
+                        className="text-start font-medium text-fg hover:text-brand-600 focus-visible:underline focus-visible:outline-none"
                       >
                         {p.name}
                       </button>

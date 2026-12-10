@@ -89,7 +89,7 @@ export function ProductDrawer({ product, onClose, onEdit }: { product: Product; 
         <ol className="relative space-y-3 border-s border-line ps-5">
           {history.data.items.map((m) => (
             <li key={m.id} className="relative">
-              <span className="absolute -start-[25px] top-2 size-2.5 rounded-full bg-surface ring-2 ring-indigo-500" />
+              <span className="absolute -start-[25px] top-2 size-2.5 rounded-full bg-surface ring-2 ring-brand-500" />
               <div className="flex items-center justify-between gap-2">
                 <MovementTypeBadge type={m.type} />
                 <span className={cn("text-sm font-semibold tabular-nums", qtyStyle[m.type])} dir="ltr">

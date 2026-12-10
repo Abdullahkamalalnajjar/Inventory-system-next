@@ -123,6 +123,14 @@ const en = {
   prod_history: "Movement history",
   prod_margin: "Margin",
   prod_view: "View details",
+
+  nav_setup: "Setup",
+  sidebar_cardTitle: "Stock arriving?",
+  sidebar_cardText: "Log incoming and outgoing items to keep counts accurate.",
+  hero_greeting: "Welcome back",
+  hero_text: "Here is what is happening in your inventory today.",
+  hero_value: "Total inventory value",
+  hero_addProduct: "Add product",
 };
 
 export type Dictionary = typeof en;
@@ -250,6 +258,14 @@ const ar: Dictionary = {
   prod_history: "سجل الحركات",
   prod_margin: "هامش الربح",
   prod_view: "عرض التفاصيل",
+
+  nav_setup: "الإعدادات",
+  sidebar_cardTitle: "هل وصلت بضاعة؟",
+  sidebar_cardText: "سجّل الوارد والصادر للحفاظ على دقة الكميات.",
+  hero_greeting: "مرحبًا بعودتك",
+  hero_text: "إليك ما يحدث في مخزونك اليوم.",
+  hero_value: "إجمالي قيمة المخزون",
+  hero_addProduct: "إضافة منتج",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, ar };

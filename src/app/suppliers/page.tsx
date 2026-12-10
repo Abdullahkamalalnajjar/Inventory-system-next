@@ -37,7 +37,7 @@ export default function SuppliersPage() {
           <Td>{s.contactName ?? "—"}</Td>
           <Td>
             {s.email ? (
-              <a href={`mailto:${s.email}`} className="text-indigo-600 hover:underline">
+              <a href={`mailto:${s.email}`} className="text-brand-600 hover:underline">
                 {s.email}
               </a>
             ) : (

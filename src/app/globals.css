@@ -3,32 +3,48 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --app-bg: #f8fafc;
+  --app-bg: #f6f5f2;
   --surface: #ffffff;
-  --surface-muted: #f8fafc;
-  --line: #e2e8f0;
-  --line-soft: #f1f5f9;
-  --fg: #0f172a;
-  --fg-soft: #334155;
-  --fg-muted: #64748b;
-  --fg-subtle: #94a3b8;
+  --surface-muted: #f5f4f1;
+  --line: #e7e5e4;
+  --line-soft: #efeeeb;
+  --fg: #1c1917;
+  --fg-soft: #44403c;
+  --fg-muted: #78716c;
+  --fg-subtle: #a8a29e;
 }
 
 .dark {
-  --app-bg: #020617;
-  --surface: #0f172a;
-  --surface-muted: #1e293b;
-  --line: #1e293b;
-  --line-soft: #1e293b;
-  --fg: #f1f5f9;
-  --fg-soft: #cbd5e1;
-  --fg-muted: #94a3b8;
-  --fg-subtle: #64748b;
+  --app-bg: #0c0a09;
+  --surface: #1c1917;
+  --surface-muted: #262220;
+  --line: #2f2a27;
+  --line-soft: #292524;
+  --fg: #fafaf9;
+  --fg-soft: #d6d3d1;
+  --fg-muted: #a8a29e;
+  --fg-subtle: #78716c;
   color-scheme: dark;
 }
 
+@theme {
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f5ec;
+  --color-brand-200: #94eadb;
+  --color-brand-300: #57d8c5;
+  --color-brand-400: #2bbfab;
+  --color-brand-500: #14a392;
+  --color-brand-600: #0d8377;
+  --color-brand-700: #0f6961;
+  --color-brand-800: #11544f;
+  --color-brand-900: #134642;
+  --color-brand-950: #042927;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
   --color-app: var(--app-bg);
   --color-surface: var(--surface);
@@ -43,6 +59,16 @@
 
 body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background-image: radial-gradient(60rem 30rem at 100% -10%, rgb(20 163 146 / 0.07), transparent 60%);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image: radial-gradient(60rem 30rem at 100% -10%, rgb(20 163 146 / 0.1), transparent 60%);
+}
+
+::selection {
+  background: rgb(20 163 146 / 0.25);
 }
 
 html[dir="rtl"] body {
@@ -112,6 +138,14 @@ html[dir="rtl"] body {
 
 html[dir="rtl"] .animate-slide-in {
   animation-name: slide-in-start;
+}
+
+.animate-slide-in-start {
+  animation: slide-in-start 0.22s ease-out;
+}
+
+html[dir="rtl"] .animate-slide-in-start {
+  animation-name: slide-in-end;
 }
 
 .animate-toast-in {

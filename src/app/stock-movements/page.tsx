@@ -165,7 +165,7 @@ export default function StockMovementsPage() {
                   className={cn(
                     "rounded-lg px-3 py-2 text-sm font-medium ring-1 ring-inset transition-colors",
                     form.type === type
-                      ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 ring-indigo-500"
+                      ? "bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 ring-brand-500"
                       : "bg-surface text-fg-soft ring-line hover:bg-surface-muted",
                   )}
                 >

@@ -14,27 +14,27 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-full w-full">
-      <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 lg:block">
+      <aside className="fixed inset-y-0 start-0 z-30 hidden w-72 lg:block">
         <Sidebar />
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <div className="animate-fade-in absolute inset-0 bg-slate-900/50" onClick={() => setMobileOpen(false)} />
-          <aside className="animate-fade-in absolute inset-y-0 start-0 w-64 shadow-xl">
+          <div className="animate-fade-in absolute inset-0 bg-stone-950/50" onClick={() => setMobileOpen(false)} />
+          <aside className="animate-slide-in-start absolute inset-y-0 start-0 w-72 shadow-2xl">
             <Sidebar onNavigate={() => setMobileOpen(false)} />
           </aside>
         </div>
       )}
 
-      <div className="lg:ps-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-surface/80 px-4 backdrop-blur sm:px-8">
+      <div className="lg:ps-72">
+        <header className="sticky top-0 z-20 flex h-[72px] items-center gap-2 border-b border-line/70 bg-app/75 px-4 backdrop-blur-xl sm:px-8">
           <IconButton icon={Menu} label={t("menu")} onClick={() => setMobileOpen(true)} className="lg:hidden" />
           <div className="flex flex-1 items-center gap-2 lg:hidden">
-            <div className="flex size-7 items-center justify-center rounded-md bg-indigo-500 text-white">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-700 text-white">
               <Boxes className="size-4" />
             </div>
-            <span className="text-sm font-semibold">{t("appName")}</span>
+            <span className="text-sm font-extrabold">{t("appName")}</span>
           </div>
           <div className="hidden flex-1 lg:block" />
           <IconButton icon={theme === "dark" ? Sun : Moon} label={t("theme_toggle")} onClick={toggle} />
@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {t("language")}
           </Button>
         </header>
-        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">{children}</main>
       </div>
     </div>
   );

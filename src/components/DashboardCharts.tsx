@@ -11,8 +11,8 @@ import { Card } from "@/components/ui";
 
 // Categorical slots 1 and 2, validated for CVD separation on both surfaces.
 const SERIES = {
-  light: { in: "#257de0", out: "#f47230", value: "#6366f1", grid: "#e2e8f0", tick: "#64748b" },
-  dark: { in: "#338ced", out: "#e76624", value: "#818cf8", grid: "#1e293b", tick: "#94a3b8" },
+  light: { in: "#257de0", out: "#f47230", value: "#14a392", grid: "#efeeeb", tick: "#78716c" },
+  dark: { in: "#338ced", out: "#e76624", value: "#2bbfab", grid: "#2f2a27", tick: "#a8a29e" },
 };
 
 const DAYS = 14;
@@ -35,10 +35,10 @@ function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <Card className="p-5">
+    <Card className="p-6">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-fg">{title}</h3>
+          <h3 className="text-base font-bold text-fg">{title}</h3>
           {note && <p className="mt-0.5 text-xs text-fg-muted">{note}</p>}
         </div>
         {legend}

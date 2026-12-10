@@ -1,43 +1,84 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CheckCircle2, DollarSign, Package, Tags, Truck } from "lucide-react";
+import { AlertTriangle, ArrowLeftRight, ArrowRight, CheckCircle2, Package, Plus, Tags, Truck } from "lucide-react";
 import { api } from "@/lib/api";
 import { dateTime, money, num } from "@/lib/format";
 import { useAsync } from "@/lib/useAsync";
 import { DashboardCharts } from "@/components/DashboardCharts";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { Alert, Card, cn, Empty, Loading, MovementTypeBadge, PageHeader, Table, Td, type Icon } from "@/components/ui";
+import { Alert, Card, cn, Empty, Loading, MovementTypeBadge, Table, Td, type Icon } from "@/components/ui";
 
 const tones = {
-  indigo: "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600",
-  red: "bg-red-50 dark:bg-red-500/10 text-red-600",
-  sky: "bg-sky-50 dark:bg-sky-500/10 text-sky-600",
-  violet: "bg-violet-50 dark:bg-violet-500/10 text-violet-600",
-  emerald: "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600",
+  brand: "bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400",
+  red: "bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400",
+  amber: "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+  sky: "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400",
+  emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
 };
 
 function Stat({ label, value, icon: IconC, tone }: { label: string; value: string; icon: Icon; tone: keyof typeof tones }) {
   return (
-    <Card className="p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-fg-muted">{label}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-fg tabular-nums">{value}</p>
+    <Card className="group p-5 transition-transform hover:-translate-y-0.5">
+      <div className={cn("mb-4 flex size-11 items-center justify-center rounded-2xl", tones[tone])}>
+        <IconC className="size-5" />
+      </div>
+      <p className="truncate text-sm font-medium text-fg-muted">{label}</p>
+      <p className="mt-1 text-3xl font-extrabold tracking-tight text-fg tabular-nums">{value}</p>
+    </Card>
+  );
+}
+
+function Hero({ value }: { value: string }) {
+  const { t } = useLocale();
+  return (
+    <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-6 text-white shadow-xl shadow-brand-900/20 sm:p-8">
+      <div className="pointer-events-none absolute -end-16 -top-24 size-72 rounded-full bg-brand-300/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 end-40 size-56 rounded-full bg-accent-400/20 blur-3xl" />
+      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden="true">
+        <defs>
+          <pattern id="hero-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+            <path d="M28 0H0V28" fill="none" stroke="white" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hero-grid)" />
+      </svg>
+      <div className="relative flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="text-sm font-semibold text-brand-100">{t("hero_greeting")} 👋</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">{t("dash_title")}</h1>
+          <p className="mt-2 max-w-md text-sm text-brand-100/90">{t("hero_text")}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              href="/products"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-brand-800 shadow-sm hover:bg-brand-50"
+            >
+              <Plus className="size-4" />
+              {t("hero_addProduct")}
+            </Link>
+            <Link
+              href="/stock-movements"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold ring-1 ring-white/25 hover:bg-white/20"
+            >
+              <ArrowLeftRight className="size-4" />
+              {t("mov_record")}
+            </Link>
+          </div>
         </div>
-        <div className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg", tones[tone])}>
-          <IconC className="size-5" />
+        <div className="rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/20 backdrop-blur">
+          <p className="text-xs font-semibold text-brand-100">{t("hero_value")}</p>
+          <p className="mt-1 text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl">{value}</p>
         </div>
       </div>
-    </Card>
+    </div>
   );
 }
 
 function SectionHeader({ title, href, linkLabel }: { title: string; href: string; linkLabel: string }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-base font-semibold text-fg">{title}</h2>
-      <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500">
+      <h2 className="text-lg font-bold text-fg">{title}</h2>
+      <Link href={href} className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-500">
         {linkLabel}
         <ArrowRight className="size-4 rtl:rotate-180" />
       </Link>
@@ -52,23 +93,23 @@ export default function DashboardPage() {
 
   return (
     <>
-      <PageHeader title={t("dash_title")} subtitle={t("dash_sub")} />
       <Alert message={error ?? lowStock.error} />
       {loading || !data ? (
         <Loading />
       ) : (
         <>
-          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <Stat label={t("dash_products")} value={num(data.totalProducts, locale)} icon={Package} tone="indigo" />
+          <Hero value={money(data.inventoryValue, locale)} />
+
+          <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+            <Stat label={t("dash_products")} value={num(data.totalProducts, locale)} icon={Package} tone="brand" />
             <Stat
               label={t("dash_lowStock")}
               value={num(data.lowStockProducts, locale)}
               icon={AlertTriangle}
               tone={data.lowStockProducts > 0 ? "red" : "emerald"}
             />
-            <Stat label={t("dash_categories")} value={num(data.totalCategories, locale)} icon={Tags} tone="violet" />
+            <Stat label={t("dash_categories")} value={num(data.totalCategories, locale)} icon={Tags} tone="amber" />
             <Stat label={t("dash_suppliers")} value={num(data.totalSuppliers, locale)} icon={Truck} tone="sky" />
-            <Stat label={t("dash_value")} value={money(data.inventoryValue, locale)} icon={DollarSign} tone="emerald" />
           </div>
 
           <DashboardCharts />
