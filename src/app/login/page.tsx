@@ -2,16 +2,31 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Boxes, CheckCircle2, Eye, EyeOff, FlaskConical, Lock, Mail } from "lucide-react";
+import { AlertCircle, Boxes, CheckCircle2, Eye, EyeOff, FlaskConical, Lock, Mail, ShieldCheck } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { setSession, useSession } from "@/lib/auth";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { HeaderControls } from "@/components/AppShell";
 import { Button, Field, Input } from "@/components/ui";
 
-// Shared test account shown on the login page. Leave these unset to hide the button.
-const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL;
-const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD;
+// Quick sign-in buttons for the development phase. An account's button is hidden when its variables are unset.
+const QUICK_ACCOUNTS = [
+  {
+    key: "admin",
+    email: process.env.NEXT_PUBLIC_ADMIN_EMAIL,
+    password: process.env.NEXT_PUBLIC_ADMIN_PASSWORD,
+    label: "login_asAdmin",
+    icon: ShieldCheck,
+  },
+  {
+    key: "demo",
+    email: process.env.NEXT_PUBLIC_DEMO_EMAIL,
+    password: process.env.NEXT_PUBLIC_DEMO_PASSWORD,
+    label: "login_demo",
+    icon: FlaskConical,
+  },
+] as const;
+const quickAccounts = QUICK_ACCOUNTS.filter((a) => a.email && a.password);
 
 /** Only allow same-site relative paths, so ?next= cannot redirect to another site. */
 function safeNext(): string {
@@ -50,11 +65,10 @@ export default function LoginPage() {
     void signIn(email, password);
   };
 
-  const useTestAccount = () => {
-    if (!DEMO_EMAIL || !DEMO_PASSWORD) return;
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASSWORD);
-    void signIn(DEMO_EMAIL, DEMO_PASSWORD);
+  const quickSignIn = (accountEmail: string, accountPassword: string) => {
+    setEmail(accountEmail);
+    setPassword(accountPassword);
+    void signIn(accountEmail, accountPassword);
   };
 
   return (
@@ -169,19 +183,32 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            {DEMO_EMAIL && DEMO_PASSWORD && (
+            {quickAccounts.length > 0 && (
               <>
                 <div className="my-6 flex items-center gap-3 text-xs text-fg-subtle">
                   <span className="h-px flex-1 bg-line" />
                   {t("login_or")}
                   <span className="h-px flex-1 bg-line" />
                 </div>
-                <Button type="button" variant="secondary" icon={FlaskConical} className="w-full" disabled={submitting} onClick={useTestAccount}>
-                  {t("login_demo")}
-                </Button>
-                <p className="mt-3 text-center text-xs text-fg-muted">
-                  <span dir="ltr" className="font-mono">{DEMO_EMAIL}</span> · {t("login_demoHint")}
-                </p>
+                <div className="space-y-2">
+                  {quickAccounts.map((a) => (
+                    <Button
+                      key={a.key}
+                      type="button"
+                      variant="secondary"
+                      icon={a.icon}
+                      className="w-full justify-between"
+                      disabled={submitting}
+                      onClick={() => quickSignIn(a.email!, a.password!)}
+                    >
+                      <span className="flex-1 text-start">{t(a.label)}</span>
+                      <span dir="ltr" className="font-mono text-xs font-normal text-fg-muted">
+                        {a.email}
+                      </span>
+                    </Button>
+                  ))}
+                </div>
+                <p className="mt-3 text-center text-xs text-fg-muted">{t("login_quickHint")}</p>
               </>
             )}
           </div>

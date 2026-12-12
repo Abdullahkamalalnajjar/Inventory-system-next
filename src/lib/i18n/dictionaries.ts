@@ -151,6 +151,8 @@ const en = {
   login_or: "or",
   login_demo: "Sign in with test account",
   login_demoHint: "Shared test account with full access",
+  login_asAdmin: "Sign in as admin",
+  login_quickHint: "Quick sign-in for the development phase",
 };
 
 export type Dictionary = typeof en;
@@ -306,6 +308,8 @@ const ar: Dictionary = {
   login_or: "أو",
   login_demo: "الدخول بالحساب التجريبي",
   login_demoHint: "حساب تجريبي مشترك بصلاحيات كاملة",
+  login_asAdmin: "الدخول كمدير",
+  login_quickHint: "دخول سريع لمرحلة التطوير",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, ar };
