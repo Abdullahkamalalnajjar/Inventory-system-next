@@ -151,3 +151,23 @@ html[dir="rtl"] .animate-slide-in-start {
 .animate-toast-in {
   animation: toast-in 0.2s ease-out;
 }
+
+/* Printing: a page wrapped in .print-root (rendered into <body>) prints alone. */
+.print-root {
+  display: none;
+}
+@media print {
+  body:has(.print-root) > *:not(.print-root) {
+    display: none !important;
+  }
+  .print-root {
+    display: block;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}
+@page {
+  margin: 14mm;
+}

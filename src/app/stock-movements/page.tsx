@@ -8,9 +8,11 @@ import type { CreateStockMovementRequest, MovementType } from "@/lib/types";
 import { useAsync } from "@/lib/useAsync";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { useFeedback } from "@/components/Feedback";
+import { PeriodFilter } from "@/components/PeriodFilter";
 import {
   Alert,
   Button,
+  Card,
   cn,
   Empty,
   Field,
@@ -44,7 +46,14 @@ export default function StockMovementsPage() {
   const { t, locale } = useLocale();
   const { toast } = useFeedback();
   const [page, setPage] = useState(1);
-  const movements = useAsync(() => api.stockMovements.list({ page, pageSize: 20 }), [page]);
+  const [warehouseId, setWarehouseId] = useState<number | undefined>();
+  const [type, setType] = useState<MovementType | undefined>();
+  const [year, setYear] = useState<number | undefined>();
+  const [month, setMonth] = useState<number | undefined>();
+  const movements = useAsync(
+    () => api.stockMovements.list({ warehouseId, type, year, month, page, pageSize: 20 }),
+    [warehouseId, type, year, month, page],
+  );
   const lookups = useAsync(async () => {
     const [products, warehouses] = await Promise.all([api.products.list({ pageSize: 200 }), api.warehouses.list()]);
     return { products: products.items, warehouses };
@@ -96,7 +105,52 @@ export default function StockMovementsPage() {
       />
       <Alert message={movements.error ?? lookups.error} onDismiss={() => movements.setError(null)} />
 
-      {movements.loading ? (
+      <Card className="mb-4 flex flex-wrap items-center gap-3 p-3">
+        <Select
+          aria-label={t("col_warehouse")}
+          value={warehouseId ?? ""}
+          onChange={(e) => {
+            setWarehouseId(e.target.value ? Number(e.target.value) : undefined);
+            setPage(1);
+          }}
+          className="w-full sm:w-48"
+        >
+          <option value="">{t("filter_allWarehouses")}</option>
+          {(lookups.data?.warehouses ?? []).map((w) => (
+            <option key={w.id} value={w.id}>
+              {w.name}
+            </option>
+          ))}
+        </Select>
+        <Select
+          aria-label={t("col_type")}
+          value={type ?? ""}
+          onChange={(e) => {
+            setType((e.target.value || undefined) as MovementType | undefined);
+            setPage(1);
+          }}
+          className="w-full sm:w-40"
+        >
+          <option value="">{t("filter_allTypes")}</option>
+          {(["In", "Out", "Adjustment"] as MovementType[]).map((m) => (
+            <option key={m} value={m}>
+              {t(`type_${m}`)}
+            </option>
+          ))}
+        </Select>
+        <PeriodFilter
+          allowAllYears
+          year={year}
+          month={month}
+          onChange={(y, m) => {
+            setYear(y);
+            setMonth(m);
+            setPage(1);
+          }}
+        />
+      </Card>
+
+      {movements.loading && !movements.data ? (
         <Loading />
       ) : !data || data.items.length === 0 ? (
         <Empty icon={ArrowLeftRight} text={t("mov_none")} />

@@ -86,8 +86,8 @@ export function IconButton({
       title={label}
       aria-label={label}
       className={cn(
-        "inline-flex size-9 items-center justify-center rounded-xl text-fg-subtle transition-colors",
-        tone === "danger" ? "hover:bg-red-50 dark:bg-red-500/10 hover:text-red-600" : "hover:bg-surface-muted hover:text-fg",
+        "inline-flex size-9 items-center justify-center rounded-xl text-fg-subtle transition-colors disabled:pointer-events-none disabled:opacity-40",
+        tone === "danger" ? "hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10" : "hover:bg-surface-muted hover:text-fg",
         className,
       )}
       {...rest}
@@ -150,21 +150,21 @@ export function Modal({
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "xl";
 }) {
   const { t } = useLocale();
   useEscape(open, onClose);
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 print:hidden">
       <div className="animate-fade-in absolute inset-0 bg-stone-950/50 backdrop-blur-sm" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
         className={cn(
           "animate-pop-in relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-3xl bg-surface shadow-2xl ring-1 ring-line",
-          size === "lg" ? "max-w-2xl" : "max-w-lg",
+          size === "xl" ? "max-w-4xl" : size === "lg" ? "max-w-2xl" : "max-w-lg",
         )}
       >
         <div className="flex items-center justify-between border-b border-line-soft px-6 py-4">

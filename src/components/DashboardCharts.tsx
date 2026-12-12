@@ -10,7 +10,7 @@ import { useTheme } from "@/lib/theme";
 import { Card } from "@/components/ui";
 
 // Categorical slots 1 and 2, validated for CVD separation on both surfaces.
-const SERIES = {
+export const SERIES = {
   light: { in: "#257de0", out: "#f47230", value: "#14a392", grid: "#efeeeb", tick: "#78716c" },
   dark: { in: "#338ced", out: "#e76624", value: "#2bbfab", grid: "#2f2a27", tick: "#a8a29e" },
 };
@@ -51,7 +51,7 @@ function ChartCard({
   );
 }
 
-function TooltipBox({ title, rows }: { title: string; rows: { label: string; value: string; color?: string }[] }) {
+export function TooltipBox({ title, rows }: { title: string; rows: { label: string; value: string; color?: string }[] }) {
   return (
     <div className="rounded-lg bg-surface px-3 py-2 text-xs shadow-lg ring-1 ring-black/5 dark:ring-white/10">
       <div className="mb-1 font-medium text-fg">{title}</div>

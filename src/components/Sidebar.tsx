@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeftRight, Boxes, LayoutDashboard, Package, Tags, Truck, Warehouse } from "lucide-react";
+import { ArrowLeftRight, BarChart3, Boxes, LayoutDashboard, Package, ReceiptText, Tags, Truck, Warehouse } from "lucide-react";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { cn, type Icon } from "@/components/ui";
@@ -13,7 +13,9 @@ const groups: { label: keyof Dictionary; links: { href: string; key: keyof Dicti
     links: [
       { href: "/", key: "nav_dashboard", icon: LayoutDashboard },
       { href: "/products", key: "nav_products", icon: Package },
+      { href: "/invoices", key: "nav_invoices", icon: ReceiptText },
       { href: "/stock-movements", key: "nav_movements", icon: ArrowLeftRight },
+      { href: "/reports", key: "nav_reports", icon: BarChart3 },
     ],
   },
   {

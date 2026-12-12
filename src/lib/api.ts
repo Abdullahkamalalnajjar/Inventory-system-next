@@ -1,14 +1,22 @@
 import { clearSession, getSession, type Session } from "./auth";
 import type {
   Category,
+  CreateInvoiceRequest,
   CreateStockMovementRequest,
   Dashboard,
+  Invoice,
+  InvoiceListResult,
+  InvoiceStatus,
+  InvoiceType,
+  MovementType,
   PagedResult,
   Product,
+  Report,
   SaveProductRequest,
   StockMovement,
   Supplier,
   Warehouse,
+  WarehouseStock,
 } from "./types";
 
 // Deployed backend. Set NEXT_PUBLIC_API_URL (for example in .env.local) to use another one, such as a local API.
@@ -91,6 +99,7 @@ export const api = {
     update: (id: number, b: Omit<Warehouse, "id">) =>
       request<Warehouse>(`/api/warehouses/${id}`, { method: "PUT", body: json(b) }),
     remove: (id: number) => request<void>(`/api/warehouses/${id}`, { method: "DELETE" }),
+    stock: (id: number) => request<WarehouseStock[]>(`/api/warehouses/${id}/stock`),
   },
 
   products: {
@@ -104,9 +113,37 @@ export const api = {
   },
 
   stockMovements: {
-    list: (p: { productId?: number; page?: number; pageSize?: number }) =>
+    list: (p: {
+      productId?: number;
+      warehouseId?: number;
+      type?: MovementType;
+      year?: number;
+      month?: number;
+      page?: number;
+      pageSize?: number;
+    }) =>
       request<PagedResult<StockMovement>>(`/api/stock-movements${toQuery(p)}`),
     create: (b: CreateStockMovementRequest) =>
       request<StockMovement>("/api/stock-movements", { method: "POST", body: json(b) }),
+  },
+
+  invoices: {
+    list: (p: {
+      type?: InvoiceType;
+      status?: InvoiceStatus;
+      warehouseId?: number;
+      year?: number;
+      month?: number;
+      search?: string;
+      page?: number;
+      pageSize?: number;
+    }) => request<InvoiceListResult>(`/api/invoices${toQuery(p)}`),
+    get: (id: number) => request<Invoice>(`/api/invoices/${id}`),
+    create: (b: CreateInvoiceRequest) => request<Invoice>("/api/invoices", { method: "POST", body: json(b) }),
+    cancel: (id: number) => request<Invoice>(`/api/invoices/${id}/cancel`, { method: "POST" }),
+  },
+
+  reports: {
+    get: (p: { year: number; month?: number; warehouseId?: number }) => request<Report>(`/api/reports${toQuery(p)}`),
   },
 };

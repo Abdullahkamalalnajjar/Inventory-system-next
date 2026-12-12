@@ -56,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-full w-full">
-      <aside className="fixed inset-y-0 start-0 z-30 hidden w-72 lg:block">
+      <aside className="fixed inset-y-0 start-0 z-30 hidden w-72 lg:block print:hidden">
         <Sidebar />
       </aside>
 
@@ -69,8 +69,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <div className="lg:ps-72">
-        <header className="sticky top-0 z-20 flex h-[72px] items-center gap-2 border-b border-line/70 bg-app/75 px-4 backdrop-blur-xl sm:px-8">
+      <div className="lg:ps-72 print:ps-0">
+        <header className="sticky top-0 z-20 flex print:hidden h-[72px] items-center gap-2 border-b border-line/70 bg-app/75 px-4 backdrop-blur-xl sm:px-8">
           <IconButton icon={Menu} label={t("menu")} onClick={() => setMobileOpen(true)} className="lg:hidden" />
           <div className="flex flex-1 items-center gap-2 lg:hidden">
             <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-700 text-white">
@@ -100,7 +100,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             />
           </div>
         </header>
-        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10">{children}</main>
+        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-10 print:max-w-none print:p-0">{children}</main>
       </div>
     </div>
   );
