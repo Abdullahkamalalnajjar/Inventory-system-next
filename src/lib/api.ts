@@ -11,10 +11,8 @@ import type {
   Warehouse,
 } from "./types";
 
-// Set NEXT_PUBLIC_API_URL to override. `.env.local` (local dev) and `.env.production` (deploys) set it.
-const BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ??
-  (process.env.NODE_ENV === "production" ? "https://api-inventory-system.tryasp.net" : "http://localhost:5119");
+// Deployed backend. Set NEXT_PUBLIC_API_URL (for example in .env.local) to use another one, such as a local API.
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api-inventory-system.tryasp.net";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
