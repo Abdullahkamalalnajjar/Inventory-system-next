@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Boxes, CheckCircle2, Eye, EyeOff, FlaskConical, Lock, Mail, ShieldCheck } from "lucide-react";
+import { AlertCircle, Boxes, CheckCircle2, Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { setSession, useSession } from "@/lib/auth";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -17,13 +17,6 @@ const QUICK_ACCOUNTS = [
     password: process.env.NEXT_PUBLIC_ADMIN_PASSWORD,
     label: "login_asAdmin",
     icon: ShieldCheck,
-  },
-  {
-    key: "demo",
-    email: process.env.NEXT_PUBLIC_DEMO_EMAIL,
-    password: process.env.NEXT_PUBLIC_DEMO_PASSWORD,
-    label: "login_demo",
-    icon: FlaskConical,
   },
 ] as const;
 const quickAccounts = QUICK_ACCOUNTS.filter((a) => a.email && a.password);
