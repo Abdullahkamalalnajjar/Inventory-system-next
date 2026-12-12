@@ -148,6 +148,9 @@ const en = {
   login_f2: "Full history of every stock movement",
   login_f3: "English and Arabic, light and dark",
   logout: "Sign out",
+  login_or: "or",
+  login_demo: "Sign in with test account",
+  login_demoHint: "Shared test account with full access",
 };
 
 export type Dictionary = typeof en;
@@ -300,6 +303,9 @@ const ar: Dictionary = {
   login_f2: "سجل كامل لكل حركة مخزون",
   login_f3: "عربي وإنجليزي، فاتح وداكن",
   logout: "تسجيل الخروج",
+  login_or: "أو",
+  login_demo: "الدخول بالحساب التجريبي",
+  login_demoHint: "حساب تجريبي مشترك بصلاحيات كاملة",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, ar };

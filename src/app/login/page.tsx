@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Boxes, CheckCircle2, Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { AlertCircle, Boxes, CheckCircle2, Eye, EyeOff, FlaskConical, Lock, Mail } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { setSession, useSession } from "@/lib/auth";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { HeaderControls } from "@/components/AppShell";
 import { Button, Field, Input } from "@/components/ui";
+
+// Shared test account shown on the login page. Leave these unset to hide the button.
+const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL;
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD;
 
 /** Only allow same-site relative paths, so ?next= cannot redirect to another site. */
 function safeNext(): string {
@@ -29,17 +33,28 @@ export default function LoginPage() {
     if (session) router.replace(safeNext());
   }, [session, router]);
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const signIn = async (loginEmail: string, loginPassword: string) => {
     setError(null);
     setSubmitting(true);
     try {
-      setSession(await api.auth.login(email, password));
+      setSession(await api.auth.login(loginEmail, loginPassword));
     } catch (err) {
       const status = err instanceof ApiError ? err.status : 0;
       setError(status === 401 ? t("login_invalid") : status === 429 ? t("login_tooMany") : (err as Error).message);
       setSubmitting(false);
     }
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void signIn(email, password);
+  };
+
+  const useTestAccount = () => {
+    if (!DEMO_EMAIL || !DEMO_PASSWORD) return;
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+    void signIn(DEMO_EMAIL, DEMO_PASSWORD);
   };
 
   return (
@@ -153,6 +168,22 @@ export default function LoginPage() {
                 {submitting ? t("login_signingIn") : t("login_submit")}
               </Button>
             </form>
+
+            {DEMO_EMAIL && DEMO_PASSWORD && (
+              <>
+                <div className="my-6 flex items-center gap-3 text-xs text-fg-subtle">
+                  <span className="h-px flex-1 bg-line" />
+                  {t("login_or")}
+                  <span className="h-px flex-1 bg-line" />
+                </div>
+                <Button type="button" variant="secondary" icon={FlaskConical} className="w-full" disabled={submitting} onClick={useTestAccount}>
+                  {t("login_demo")}
+                </Button>
+                <p className="mt-3 text-center text-xs text-fg-muted">
+                  <span dir="ltr" className="font-mono">{DEMO_EMAIL}</span> · {t("login_demoHint")}
+                </p>
+              </>
+            )}
           </div>
         </div>
       </section>
