@@ -1,3 +1,4 @@
+import { clearSession, getSession, type Session } from "./auth";
 import type {
   Category,
   CreateStockMovementRequest,
@@ -19,10 +20,19 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const token = getSession()?.token;
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
-    headers: { "Content-Type": "application/json", ...init?.headers },
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...init?.headers,
+    },
   });
+  if (res.status === 401 && token && !path.startsWith("/api/auth/login")) {
+    // Token expired or revoked: drop it so the guard sends the user to the login page.
+    clearSession();
+  }
   if (!res.ok) {
     let detail = res.statusText;
     try {
@@ -49,6 +59,12 @@ function toQuery(params: Record<string, string | number | boolean | undefined | 
 }
 
 export const api = {
+  auth: {
+    login: (email: string, password: string) =>
+      request<Session>("/api/auth/login", { method: "POST", body: json({ email, password }) }),
+    me: () => request<Session["user"]>("/api/auth/me"),
+  },
+
   dashboard: () => request<Dashboard>("/api/dashboard"),
 
   categories: {

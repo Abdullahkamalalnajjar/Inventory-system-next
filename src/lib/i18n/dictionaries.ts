@@ -131,6 +131,23 @@ const en = {
   hero_text: "Here is what is happening in your inventory today.",
   hero_value: "Total inventory value",
   hero_addProduct: "Add product",
+
+  login_title: "Sign in",
+  login_sub: "Use your admin account to continue.",
+  login_email: "Email",
+  login_password: "Password",
+  login_submit: "Sign in",
+  login_signingIn: "Signing in…",
+  login_show: "Show password",
+  login_hide: "Hide password",
+  login_invalid: "Invalid email or password.",
+  login_tooMany: "Too many attempts. Wait a minute and try again.",
+  login_panelTitle: "Every item, every move, in one place.",
+  login_panelText: "Track stock levels, record movements and spot low stock before it becomes a problem.",
+  login_f1: "Live stock levels and reorder alerts",
+  login_f2: "Full history of every stock movement",
+  login_f3: "English and Arabic, light and dark",
+  logout: "Sign out",
 };
 
 export type Dictionary = typeof en;
@@ -266,6 +283,23 @@ const ar: Dictionary = {
   hero_text: "إليك ما يحدث في مخزونك اليوم.",
   hero_value: "إجمالي قيمة المخزون",
   hero_addProduct: "إضافة منتج",
+
+  login_title: "تسجيل الدخول",
+  login_sub: "استخدم حساب المدير للمتابعة.",
+  login_email: "البريد الإلكتروني",
+  login_password: "كلمة المرور",
+  login_submit: "تسجيل الدخول",
+  login_signingIn: "جارٍ تسجيل الدخول…",
+  login_show: "إظهار كلمة المرور",
+  login_hide: "إخفاء كلمة المرور",
+  login_invalid: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  login_tooMany: "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.",
+  login_panelTitle: "كل صنف وكل حركة في مكان واحد.",
+  login_panelText: "تابع مستويات المخزون وسجّل الحركات واكتشف النقص قبل أن يصبح مشكلة.",
+  login_f1: "مستويات مخزون مباشرة وتنبيهات إعادة الطلب",
+  login_f2: "سجل كامل لكل حركة مخزون",
+  login_f3: "عربي وإنجليزي، فاتح وداكن",
+  logout: "تسجيل الخروج",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, ar };
